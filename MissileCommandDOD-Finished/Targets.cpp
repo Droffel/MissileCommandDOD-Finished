@@ -7,7 +7,7 @@ static float DistanceSquared(Play::Point2f a, Play::Point2f b)
 
     return dx * dx + dy * dy;
 }
-
+//Load sprite IDs and initialize all cities and bases
 void Targets_Init(GameData& game)
 {
     game.citySprite = Play::GetSpriteId("city");
@@ -47,7 +47,7 @@ void Targets_Init(GameData& game)
         game.targets.ammo[i] = BASE_MAX_AMMO;
     }
 }
-
+//Automatically reload base ammunition over time.
 void Targets_UpdateReload(GameData& game, float dt)
 {
     for (int i = 0; i < TARGET_COUNT; i++)
@@ -70,7 +70,7 @@ void Targets_UpdateReload(GameData& game, float dt)
         }
     }
 }
-
+//Finds the closest living base that still has ammunition.
 int Targets_FindClosestBaseWithAmmo(GameData& game, Play::Point2f target)
 {
     int bestIndex = -1;
@@ -98,7 +98,7 @@ int Targets_FindClosestBaseWithAmmo(GameData& game, Play::Point2f target)
 
     return bestIndex;
 }
-
+//Chooses a random living city or base for enemy targeting.
 Play::Point2f Targets_GetRandomAliveTarget(GameData& game)
 {
     for (int tries = 0; tries < 30; tries++)
@@ -121,7 +121,7 @@ Play::Point2f Targets_GetRandomAliveTarget(GameData& game)
 
     return Play::Point2f(DISPLAY_WIDTH / 2, GROUND_LEVEL);
 }
-
+//Destroy all targets within the damage radius.
 void Targets_DamageAt(GameData& game, Play::Point2f pos, float radius, int damage)
 {
     float r2 = radius * radius;

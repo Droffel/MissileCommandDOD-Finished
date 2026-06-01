@@ -1,7 +1,7 @@
 #include "Rendering.h"
 
 #include <string>
-
+//Draws the yellow ground strip at the bottom of the level.
 static void DrawGround()
 {
     Play::DrawRect(
@@ -11,7 +11,7 @@ static void DrawGround()
         true
     );
 }
-
+//Draws all cities and missile bases.
 static void DrawTargets(GameData& game)
 {
     for (int i = 0; i < TARGET_COUNT; i++)
@@ -57,7 +57,7 @@ static void DrawTargets(GameData& game)
         }
     }
 }
-
+//Draws missile trails and missile heads.
 static void DrawMissiles(GameData& game)
 {
     for (int i = 0; i < MAX_MISSILES; i++)
@@ -92,7 +92,7 @@ static void DrawMissiles(GameData& game)
         }
     }
 }
-
+//Draws expanding explosion circles.
 static void DrawExplosions(GameData& game)
 {
     for (int i = 0; i < MAX_EXPLOSIONS; i++)
@@ -109,7 +109,7 @@ static void DrawExplosions(GameData& game)
         );
     }
 }
-
+//Draws the players aiming reticle.
 static void DrawReticle()
 {
     Play::Point2f p =
@@ -127,7 +127,7 @@ static void DrawReticle()
         Play::cGreen
     );
 }
-
+//Displays the players score.
 static void DrawUI(GameData& game)
 {
     std::string scoreText =
@@ -144,7 +144,8 @@ static void DrawUI(GameData& game)
         true
     );
 }
-
+//Master rendering function.
+//Draws all visual game elements in the correct order.
 void Rendering_Draw(GameData& game)
 {
     DrawGround();

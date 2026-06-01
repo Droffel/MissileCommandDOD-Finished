@@ -1,6 +1,6 @@
 #include "Explosions.h"
 #include "Targets.h"
-
+// We could split this into separate header and source files for player and enemy explosions,
 static float DistanceSquared(Play::Point2f a, Play::Point2f b)
 {
     float dx = a.x - b.x;
@@ -8,7 +8,7 @@ static float DistanceSquared(Play::Point2f a, Play::Point2f b)
 
     return dx * dx + dy * dy;
 }
-
+//but since they have a lot of common functionality and only a few differences (damage targets for player explosions),
 void Explosions_Init(GameData& game)
 {
     for (int i = 0; i < MAX_EXPLOSIONS; i++)
@@ -18,7 +18,7 @@ void Explosions_Init(GameData& game)
         game.explosions.damageTargets[i] = false;
     }
 }
-
+// it makes more sense to keep them together and just use a damage flag to differentiate them
 void Explosions_Spawn(GameData& game, Play::Point2f pos, bool damageTargets)
 {
     for (int i = 0; i < MAX_EXPLOSIONS; i++)
@@ -35,7 +35,7 @@ void Explosions_Spawn(GameData& game, Play::Point2f pos, bool damageTargets)
         }
     }
 }
-
+// This is where we can also add any additional functionality we want for explosions, such as sound effects, particle effects, etc.
 void Explosions_Update(GameData& game, float dt)
 {
     for (int e = 0; e < MAX_EXPLOSIONS; e++)
